@@ -21,9 +21,17 @@ ComfyUI Metadata Formats Supported:
 from .manager import WorkflowManager
 from .reader import WorkflowReader
 from .writer import WorkflowWriter
+from .generators import ParameterExtractor, ParameterMapping, RunnerGenerator
 
-__version__ = "0.3.0"
-__all__ = ["WorkflowManager", "WorkflowReader", "WorkflowWriter"]
+__version__ = "0.4.0"
+__all__ = [
+    "WorkflowManager",
+    "WorkflowReader",
+    "WorkflowWriter",
+    "ParameterExtractor",
+    "ParameterMapping",
+    "RunnerGenerator",
+]
 
 # Supported format information
 SUPPORTED_IMAGE_FORMATS = ['.png', '.apng', '.webp', '.jpg', '.jpeg', '.jfif', '.tiff', '.tif', '.gif', '.bmp', '.svg']

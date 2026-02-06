@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "comfyui-workflow-tools"
-version = "0.2.0"
+version = "0.4.0"
 description = "Tools for extracting, managing, and saving ComfyUI workflows"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -12,7 +12,7 @@ license = {text = "MIT"}
 authors = [
     {name = "Your Name", email = "your.email@example.com"}
 ]
-keywords = ["comfyui", "workflow", "ai", "image-generation"]
+keywords = ["comfyui", "workflow", "ai", "image-generation", "runner", "script-generator"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -22,20 +22,37 @@ classifiers = [
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
 ]
 
 dependencies = [
     "Pillow>=9.0.0",
     "mutagen>=1.45.0",
+    "Jinja2>=3.0.0",
 ]
 
 [project.optional-dependencies]
+video = [
+    "av>=10.0.0",
+]
+latent = [
+    "safetensors>=0.3.0",
+]
+all = [
+    "av>=10.0.0",
+    "safetensors>=0.3.0",
+]
 dev = [
     "pytest>=7.0.0",
     "black>=22.0.0",
     "mypy>=0.950",
     "ruff>=0.1.0",
+    "av>=10.0.0",
+    "safetensors>=0.3.0",
 ]
+
+[project.scripts]
+comfyui-workflow = "comfyui_workflow.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/yourusername/comfyui-workflow-tools"
@@ -45,6 +62,9 @@ Issues = "https://github.com/yourusername/comfyui-workflow-tools/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+comfyui_workflow = ["generators/templates/*.j2"]
 
 [tool.black]
 line-length = 100
